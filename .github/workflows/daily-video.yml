@@ -1,0 +1,30 @@
+name: Daily video
+
+on:
+  schedule:
+    - cron: '30 3 * * *' # 9:00 AM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx remotion browser ensure
+      # Makes the next topic that has a saved script but no video. No secrets needed.
+      - run: node make.js --next --saved
+      - name: Commit the video
+        run: |
+          git config user.name "you-got-priced-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output
+          git diff --cached --quiet || (git commit -m "Add today's video" && git push)

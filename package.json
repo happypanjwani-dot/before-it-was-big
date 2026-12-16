@@ -1,0 +1,21 @@
+{
+  "name": "you-got-priced",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Topic in, finished vertical short out.",
+  "scripts": {
+    "make-video": "node make.js",
+    "logo": "remotion still src/index.jsx Logo output/logo.png"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "msedge-tts": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}
