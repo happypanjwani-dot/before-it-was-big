@@ -24,7 +24,7 @@ jobs:
       - run: node make.js --next --saved
       - name: Commit the video
         run: |
-          git config user.name "you-got-priced-bot"
+          git config user.name "before-it-was-big-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output
           git diff --cached --quiet || (git commit -m "Add today's video" && git push)

@@ -1,4 +1,4 @@
-// node make.js "why medium popcorn exists"  ->  output/why-medium-popcorn-exists.mp4
+// node make.js "the name hidden in a shampoo sachet"  ->  output/the-name-hidden-in-a-shampoo-sachet.mp4
 // topic -> script (claude -p) -> voice + word timings (Edge TTS) -> visuals + captions (Remotion) -> MP4
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ if (args.includes('--next')) {
   topic = fs.readFileSync('topics.txt', 'utf8').split(/\r?\n/).map((t) => t.trim()).find((t) => t && !fs.existsSync(`output/${slugify(t)}.mp4`) && (!args.includes('--saved') || fs.existsSync(`scripts/${slugify(t)}.json`)));
   if (!topic) { console.log('No topic left in topics.txt to make.'); process.exit(0); }
 }
-if (!topic) { console.error('Usage: node make.js "why medium popcorn exists"'); process.exit(1); }
+if (!topic) { console.error('Usage: node make.js "the name hidden in a shampoo sachet"'); process.exit(1); }
 
 function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
 
@@ -56,16 +56,16 @@ function validate(s) {
 }
 
 function writeScript(topic) {
-  const example = fs.readFileSync('scripts/why-medium-popcorn-exists.json', 'utf8');
-  const prompt = `You write 30-second vertical videos for "You Got Priced", a page that shows ordinary Indian shoppers the pricing tricks used on them.
+  const example = fs.readFileSync('scripts/the-name-hidden-in-a-shampoo-sachet.json', 'utf8');
+  const prompt = `You write 35-second vertical videos for "Before It Was Big", a page for young Indians who want to build something. Each video tells the untold human story of how a big business began.
 
 Topic: ${topic}
 
 Rules:
-- 6 to 8 scenes, 70 to 90 spoken words in total. One trick only.
-- Scene 1 is a "hook" under 9 words that is surprising on its own. The last scene is a "cta" that says "Follow You Got Priced, before your next bill."
-- Then show the trick with example prices, name it in a "punch", and land a payoff line in a second "punch".
-- Only describe real, well-known pricing effects. Do not invent statistics or accuse a named company.
+- 6 to 8 scenes, 70 to 90 spoken words in total. One founder, one turning point.
+- Scene 1 is a "hook" under 9 words that opens a mystery. Answer it only in the second-last scene. The last scene is a "cta" that says "Follow Before It Was Big, for the next founder's story."
+- In between: who they were, what went wrong, the odd thing they did about it.
+- Use only well-documented facts. Never invent numbers, quotes, dates or feelings. If unsure of a detail, leave it out.
 - "say" is spoken: write numbers as words, plain short sentences. "text" is on screen: 2 to 5 short words, each word at most 9 letters.
 - menu items: label is one word of at most 7 letters, price at most 5 characters such as ₹400. "strike" is an optional item index to cross out.
 - menu title is 1 or 2 words, such as The menu or The shelf. Items are drawn small to large; add "same": true when they are the same size.

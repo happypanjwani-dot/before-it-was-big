@@ -1,14 +1,14 @@
-# You Got Priced
+# Before It Was Big
 
-**The pricing tricks brands use on you, one every 30 seconds.** A faceless page for everyday Indian shoppers.
+**How big businesses really began: one founder, one struggle, 35 seconds.** A faceless page for young Indians who want to build something.
 
 Topic in, finished 1080x1920 video out:
 
 ```
-node make.js "why medium popcorn exists"
+node make.js "the name hidden in a shampoo sachet"
 ```
 
-The result lands in `output/why-medium-popcorn-exists.mp4`, with the title and description beside it in a `.txt` file.
+The result lands in `output/the-name-hidden-in-a-shampoo-sachet.mp4`, with the title and description beside it in a `.txt` file.
 
 ## Set up
 
@@ -42,4 +42,4 @@ For a **new topic**, install [Claude Code](https://claude.com/claude-code) and l
 
 Set the `VOICE` environment variable to use another Edge voice, such as `en-IN-NeerjaNeural`.
 
-Prices in the videos are examples. Posting to the page is done by hand.
+New scripts should be fact-checked before posting: use `--script-only` first. Posting to the page is done by hand.

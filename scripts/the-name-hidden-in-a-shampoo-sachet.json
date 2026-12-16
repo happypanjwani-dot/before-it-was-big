@@ -1,6 +1,6 @@
 {
   "title": "There's a father's name hidden in this shampoo",
-  "description": "The story of Chinni Krishnan, the Cuddalore man behind India's sachet idea, and the son who named Chik after him. Follow You Got Priced. #shorts #india #business #story\n\nSources: Madras Musings, YourStory, ThePrint, Business Standard.",
+  "description": "The story of Chinni Krishnan, the Cuddalore man behind India's sachet idea, and the son who named Chik after him. Follow Before It Was Big. #shorts #india #business #story\n\nSources: Madras Musings, YourStory, ThePrint, Business Standard.",
   "scenes": [
     { "type": "hook", "say": "There's a father's name hidden in this shampoo.", "text": "A name hidden inside", "icon": "sachet" },
     { "type": "punch", "say": "Meet Chinni Krishnan, from Cuddalore. He wanted coolies and rickshaw pullers to afford good things too.", "text": "Meet Chinni Krishnan" },
@@ -12,6 +12,6 @@
       "items": [{ "label": "Rivals", "price": "₹1" }, { "label": "Son", "price": "50p" }]
     },
     { "type": "punch", "say": "And the name he chose? Chik. For Chinni Krishnan. His father.", "text": "Chik is Chinni Krishnan" },
-    { "type": "cta", "say": "Follow You Got Priced. Some prices are made with love.", "text": "Some prices carry love" }
+    { "type": "cta", "say": "Follow Before It Was Big, for the next founder's story.", "text": "Every giant started small" }
   ]
 }

@@ -116,7 +116,7 @@ const Cta = ({ scene }) => {
   return (
     <Stage>
       <Tag width={900} height={420} style={{ transform: `rotate(${-6 + Math.sin(frame / 9) * 2.5}deg) scale(${p})` }}>
-        <div style={{ fontFamily: HEAVY, color: C.yellow, fontSize: 118, whiteSpace: 'nowrap', lineHeight: 0.98 }}>YOU GOT<br /><span style={{ color: C.paper }}>PRICED</span></div>
+        <div style={{ fontFamily: HEAVY, color: C.yellow, fontSize: 90, whiteSpace: 'nowrap', lineHeight: 0.98 }}>BEFORE IT<br /><span style={{ color: C.paper }}>WAS BIG</span></div>
       </Tag>
       <div style={{ marginTop: 80 }}><Headline text={scene.text} size={92} gap={4} /></div>
     </Stage>
