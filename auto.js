@@ -24,7 +24,7 @@ const posted = fs.existsSync('posted.json') ? JSON.parse(fs.readFileSync('posted
 if (posted[slug]) stop(`Already posted: ${posted[slug].url}`);
 
 if (!fs.existsSync(video)) run(process.execPath, ['make.js', idea]);
-const { title, description } = JSON.parse(fs.readFileSync(`scripts/${slug}.json`, 'utf8'));
+const { title, description, synthetic } = JSON.parse(fs.readFileSync(`scripts/${slug}.json`, 'utf8'));
 
 if (dry) {
   console.log(`Dry run. Would post ${video}\nTitle: ${title}\nYouTube connected: ${isConnected()}`);
@@ -34,7 +34,7 @@ if (dry) {
 let failed = '';
 if (isConnected()) {
   try {
-    posted[slug] = { ...(await upload({ file: video, title, description })), at: new Date().toISOString() };
+    posted[slug] = { ...(await upload({ file: video, title, description, synthetic })), at: new Date().toISOString() };
     fs.writeFileSync('posted.json', JSON.stringify(posted, null, 2) + '\n');
     console.log(`YouTube: ${posted[slug].url} (${posted[slug].privacy})`);
     if (posted[slug].privacy !== 'public') console.log('YouTube did not make it public. See "Connect YouTube" in README.md.');

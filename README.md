@@ -34,6 +34,7 @@ For a **new topic**, install [Claude Code](https://claude.com/claude-code) and l
 
 - **Short:** any new topic. Claude writes the script and the five reusable scene types draw it.
 - **Suspense film:** a script with `"film": "suspense"` uses the illustrated acts in `src/Suspense.jsx`. The score in `lib/suspense.js` builds, drops to a heartbeat, then releases on the reveal. These acts are drawn for one story, so they are not generated for new topics.
+- **Photographic cut:** adding `"look": "photo"` renders the same film through `src/Documentary.jsx` with the photos in `public/photos/` (credits in that folder). `"synthetic": true` tells YouTube the video contains realistic AI-generated scenes.
 
 ## Options
 

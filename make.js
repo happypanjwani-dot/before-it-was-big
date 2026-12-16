@@ -130,7 +130,7 @@ if (script.film === 'suspense') {
 console.log('3/4 Visuals and captions');
 const inputProps = { scenes, total: start, music: 'audio/music.wav' };
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.jsx'), publicDir: path.resolve('public') });
-const composition = await selectComposition({ serveUrl, id: script.film === 'suspense' ? 'Suspense' : 'Short', inputProps });
+const composition = await selectComposition({ serveUrl, id: script.look === 'photo' ? 'Documentary' : script.film === 'suspense' ? 'Suspense' : 'Short', inputProps });
 const outputLocation = `output/${slug}.mp4`;
 
 if (args.includes('--stills')) {

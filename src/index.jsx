@@ -2,6 +2,7 @@ import React from 'react';
 import { registerRoot, Composition, Still } from 'remotion';
 import { Video } from './Video.jsx';
 import { Suspense } from './Suspense.jsx';
+import { Documentary } from './Documentary.jsx';
 import { Logo } from './Logo.jsx';
 
 const Root = () => (
@@ -13,6 +14,11 @@ const Root = () => (
     />
     <Composition
       id="Suspense" component={Suspense} width={1080} height={1920} fps={30} durationInFrames={300}
+      defaultProps={{ scenes: [], total: 300 }}
+      calculateMetadata={({ props }) => ({ durationInFrames: props.total })}
+    />
+    <Composition
+      id="Documentary" component={Documentary} width={1080} height={1920} fps={30} durationInFrames={300}
       defaultProps={{ scenes: [], total: 300 }}
       calculateMetadata={({ props }) => ({ durationInFrames: props.total })}
     />
