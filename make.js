@@ -8,6 +8,7 @@ import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { speak } from './lib/voice.js';
 import { makeMusic } from './lib/music.js';
+import { makeSuspenseAudio } from './lib/suspense.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 process.chdir(ROOT);
@@ -15,6 +16,7 @@ const FPS = 30;
 const VOICE = process.env.VOICE || 'en-IN-PrabhatNeural';
 const ICONS = ['popcorn', 'cup', 'bag', 'phone', 'sachet'];
 const TYPES = ['hook', 'menu', 'compare', 'punch', 'cta'];
+const ARTS = ['giant', 'pigeons', 'leave', 'room', 'rival', 'offer', 'rain', 'dark', 'brothers', 'father', 'end']; // illustrated acts in src/Suspense.jsx
 
 const args = process.argv.slice(2);
 const scriptOnly = args.includes('--script-only');
@@ -43,6 +45,11 @@ function punctuate(say, words) {
 function validate(s) {
   const fail = (m) => { throw new Error(`Bad script: ${m}`); };
   if (!Array.isArray(s?.scenes) || s.scenes.length < 4) fail('needs at least 4 scenes');
+  if (s.film === 'suspense') {
+    s.scenes.forEach((x, i) => { if (!ARTS.includes(x.art) || !x.say?.trim()) fail(`act ${i} needs a known art and something to say`); });
+    for (const a of ['dark', 'brothers', 'father']) if (!s.scenes.some((x) => x.art === a)) fail(`suspense film needs the ${a} act`);
+    return s;
+  }
   if (s.scenes[0].type !== 'hook') fail('first scene must be a hook');
   if (s.scenes.at(-1).type !== 'cta') fail('last scene must be a cta');
   s.scenes.forEach((x, i) => {
@@ -108,18 +115,22 @@ let start = 0;
 const scenes = [];
 for (const [i, s] of script.scenes.entries()) {
   const audio = `audio/${slug}/${i}.mp3`;
-  const { seconds, words } = await speak(s.say, `public/${audio}`, VOICE);
-  const tail = i === script.scenes.length - 1 ? 22 : 0;
-  const frames = Math.ceil(seconds * FPS) + tail;
+  const { seconds, words } = await speak(s.say, `public/${audio}`, VOICE, script.film ? { rate: s.rate || '+20%', pitch: '-4Hz' } : undefined);
+  const tail = s.pause ?? (i === script.scenes.length - 1 ? 22 : 0);
+  const frames = Math.ceil((seconds - (script.film ? 0.14 : 0)) * FPS) + tail;
   scenes.push({ ...s, audio, start, frames, words: punctuate(s.say, words).map((w) => ({ ...w, s: Math.round(w.s * FPS), e: Math.round(w.e * FPS) })) });
   start += frames;
 }
 console.log(`  ${(start / FPS).toFixed(1)} seconds`);
 
+if (script.film === 'suspense') {
+  const at = (art) => scenes.find((s) => s.art === art).start / FPS;
+  makeSuspenseAudio('public/audio', { total: start / FPS, dark: at('dark'), reveal: at('brothers'), warm: at('father') });
+}
 console.log('3/4 Visuals and captions');
 const inputProps = { scenes, total: start, music: 'audio/music.wav' };
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.jsx'), publicDir: path.resolve('public') });
-const composition = await selectComposition({ serveUrl, id: 'Short', inputProps });
+const composition = await selectComposition({ serveUrl, id: script.film === 'suspense' ? 'Suspense' : 'Short', inputProps });
 const outputLocation = `output/${slug}.mp4`;
 
 if (args.includes('--stills')) {

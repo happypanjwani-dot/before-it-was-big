@@ -1,0 +1,76 @@
+{
+  "film": "suspense",
+  "title": "He beat a shampoo giant with garbage. Then you find out who it was.",
+  "description": "In 1983 a 22-year-old walked out of home with Rs 15,000. His offer of one free sachet for five empty ones crushed a bigger rival. Wait for who that rival was.\n\nThe true story of C.K. Ranganathan, founder of CavinKare. Follow Before It Was Big.\n\nSources: The Weekend Leader (2017), Entrepreneur India (2016), Madras Musings (2021).\n\n#shorts #founderstory #india #business #startup",
+  "scenes": [
+    {
+      "type": "act",
+      "art": "giant",
+      "say": "This man beat a shampoo giant with garbage. But who was the giant?",
+      "pause": 0
+    },
+    {
+      "type": "act",
+      "art": "pigeons",
+      "say": "He struggled with English. His own mother called him good for nothing.",
+      "pause": 6
+    },
+    {
+      "type": "act",
+      "art": "leave",
+      "say": "At twenty two, he walked out of home with fifteen thousand rupees.",
+      "pause": 0
+    },
+    {
+      "type": "act",
+      "art": "room",
+      "say": "One rented room. A stove. A cot. A bicycle.",
+      "pause": 0
+    },
+    {
+      "type": "act",
+      "art": "rival",
+      "say": "He made shampoo. But one giant stood in his way.",
+      "pause": 0
+    },
+    {
+      "type": "act",
+      "art": "offer",
+      "say": "So he made a strange offer. Five empty packets, any brand. Get one of mine, free.",
+      "pause": 6
+    },
+    {
+      "type": "act",
+      "art": "rain",
+      "say": "Empty packets poured in. The giant began to fall.",
+      "pause": 6
+    },
+    {
+      "type": "act",
+      "art": "dark",
+      "say": "So, who was it?",
+      "rate": "+2%",
+      "pause": 20
+    },
+    {
+      "type": "act",
+      "art": "brothers",
+      "say": "His own brothers. The family business he walked away from.",
+      "rate": "+10%",
+      "pause": 8
+    },
+    {
+      "type": "act",
+      "art": "father",
+      "say": "And his shampoo's name? Chik. From Chinni Krishnan. Their father.",
+      "rate": "+10%",
+      "pause": 16
+    },
+    {
+      "type": "act",
+      "art": "end",
+      "say": "C K Ranganathan, founder of CavinKare. Follow Before It Was Big.",
+      "pause": 20
+    }
+  ]
+}
