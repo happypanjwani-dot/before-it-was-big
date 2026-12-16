@@ -35,6 +35,7 @@ For a **new topic**, install [Claude Code](https://claude.com/claude-code) and l
 | Command | Does |
 |---|---|
 | `node make.js --next` | Makes the next topic in `topics.txt` that has no video yet |
+| `node make.js --next --saved` | The same, but only topics with a saved script, so no login is needed. The daily GitHub Action in `.github/workflows/` runs this |
 | `node make.js "topic" --script-only` | Writes the script and stops, so you can review it |
 | `node make.js "topic" --stills` | Renders one preview frame per scene |
 | `npm run logo` | Renders the page logo |

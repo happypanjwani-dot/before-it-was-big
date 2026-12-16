@@ -75,7 +75,7 @@ const Menu = ({ scene }) => {
       <div style={{ fontFamily: MONO, fontSize: 52, color: C.ink, width: 900, textAlign: 'center', borderTop: `8px dashed ${C.ink}`, borderBottom: `8px dashed ${C.ink}`, padding: '16px 0', marginBottom: 70 }}>{(scene.title || 'The menu').toUpperCase()} <span style={{ fontSize: 34 }}>(example prices)</span></div>
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 14 }}>
         {scene.items.map((it, i) => (
-          <MenuItem key={i} item={it} icon={scene.icon} delay={synced ? hits[i] - 2 : i * 7} size={n === 1 ? 460 : 270 + (i * 190) / (n - 1)} struck={scene.strike === i} strikeAt={scene.frames * 0.68} />
+          <MenuItem key={i} item={it} icon={scene.icon} delay={synced ? hits[i] - 2 : i * 7} size={n === 1 || scene.same ? 400 : 270 + (i * 190) / (n - 1)} struck={scene.strike === i} strikeAt={scene.frames * 0.68} />
         ))}
       </div>
     </Stage>
