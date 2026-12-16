@@ -13,7 +13,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 process.chdir(ROOT);
 const FPS = 30;
 const VOICE = process.env.VOICE || 'en-IN-PrabhatNeural';
-const ICONS = ['popcorn', 'cup', 'bag', 'phone'];
+const ICONS = ['popcorn', 'cup', 'bag', 'phone', 'sachet'];
 const TYPES = ['hook', 'menu', 'compare', 'punch', 'cta'];
 
 const args = process.argv.slice(2);
@@ -69,6 +69,7 @@ Rules:
 - "say" is spoken: write numbers as words, plain short sentences. "text" is on screen: 2 to 5 short words, each word at most 9 letters.
 - menu items: label is one word of at most 7 letters, price at most 5 characters such as ₹400. "strike" is an optional item index to cross out.
 - menu title is 1 or 2 words, such as The menu or The shelf. Items are drawn small to large; add "same": true when they are the same size.
+- menu note is "(example prices)" unless every price is a documented fact.
 - compare: "from" and "to" at most 16 characters, "big" at most 5 characters.
 - icon is one of: ${ICONS.join(', ')}.
 

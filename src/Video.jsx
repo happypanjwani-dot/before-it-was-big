@@ -19,8 +19,9 @@ const Slam = ({ word, delay, size, color }) => {
   const p = usePop(delay, 15);
   return <span style={{ display: 'inline-block', marginRight: size * 0.22, fontSize: size, color, transform: `scale(${interpolate(p, [0, 1], [1.7, 1])})`, opacity: Math.min(1, p * 3) }}>{word}</span>;
 };
-const Headline = ({ text, color = C.ink, accent = C.red, size = 150, gap = 4 }) => {
+const Headline = ({ text, color = C.ink, accent = C.red, size: max = 150, gap = 4 }) => {
   const words = text.split(' ');
+  const size = Math.min(max, 940 / (Math.max(...words.map((w) => w.length)) * 0.83)); // longest word always fits
   return (
     <div style={{ fontFamily: HEAVY, lineHeight: 0.98, textTransform: 'uppercase', textAlign: 'center' }}>
       {words.map((w, i) => <Slam key={i} word={w} delay={i * gap} size={size} color={i === words.length - 1 ? accent : color} />)}
@@ -72,7 +73,7 @@ const Menu = ({ scene }) => {
   const synced = hits.every((h) => h !== undefined) && scene.strike === undefined;
   return (
     <Stage>
-      <div style={{ fontFamily: MONO, fontSize: 52, color: C.ink, width: 900, textAlign: 'center', borderTop: `8px dashed ${C.ink}`, borderBottom: `8px dashed ${C.ink}`, padding: '16px 0', marginBottom: 70 }}>{(scene.title || 'The menu').toUpperCase()} <span style={{ fontSize: 34 }}>(example prices)</span></div>
+      <div style={{ fontFamily: MONO, fontSize: 52, color: C.ink, width: 900, textAlign: 'center', borderTop: `8px dashed ${C.ink}`, borderBottom: `8px dashed ${C.ink}`, padding: '16px 0', marginBottom: 70 }}>{(scene.title || 'The menu').toUpperCase()} <span style={{ fontSize: 34 }}>{scene.note || '(example prices)'}</span></div>
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 14 }}>
         {scene.items.map((it, i) => (
           <MenuItem key={i} item={it} icon={scene.icon} delay={synced ? hits[i] - 2 : i * 7} size={n === 1 || scene.same ? 400 : 270 + (i * 190) / (n - 1)} struck={scene.strike === i} strikeAt={scene.frames * 0.68} />

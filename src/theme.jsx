@@ -55,7 +55,14 @@ const Phone = () => (
     <rect x="70" y="170" width="60" height="28" fill={C.red} stroke="none" />
   </g>
 );
-const ICONS = { popcorn: Popcorn, cup: Cup, bag: Bag, phone: Phone };
+const Sachet = () => (
+  <g stroke={C.ink} strokeWidth="6" strokeLinejoin="round">
+    <path d="M40 40H160V240H40Z" fill={C.red} />
+    <path d="M40 40H160V64H40Z M40 216H160V240H40Z" fill={C.paper} />
+    <path d="M100 92C122 124 132 140 132 158a32 32 0 0 1-64 0C68 140 78 124 100 92Z" fill={C.paper} />
+  </g>
+);
+const ICONS = { sachet: Sachet,  popcorn: Popcorn, cup: Cup, bag: Bag, phone: Phone };
 export const ICON_NAMES = Object.keys(ICONS);
 
 export const Icon = ({ name, size }) => {
