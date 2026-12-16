@@ -6,7 +6,9 @@
   "description": "Topic in, finished vertical short out.",
   "scripts": {
     "make-video": "node make.js",
-    "logo": "remotion still src/index.jsx Logo output/logo.png"
+    "logo": "remotion still src/index.jsx Logo output/logo.png",
+    "auto": "node auto.js",
+    "connect-youtube": "node auto.js --connect"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.550",

@@ -47,4 +47,22 @@ For a **new topic**, install [Claude Code](https://claude.com/claude-code) and l
 
 Set the `VOICE` environment variable to use another Edge voice, such as `en-IN-NeerjaNeural`.
 
-New scripts should be fact-checked before posting: use `--script-only` first. Posting to the page is done by hand.
+New scripts should be fact-checked before posting: use `--script-only` first. 
+
+## Full automation: idea to YouTube
+
+```
+node auto.js "your idea"
+```
+
+This writes the script, makes the video, posts it publicly on YouTube, then commits and pushes it to GitHub. It asks no questions, so nobody reviews the facts before they go live. Add `--dry-run` to make the video without posting or pushing. `posted.json` records what went out, so a video is never posted twice.
+
+### Connect YouTube (once)
+
+1. In [Google Cloud Console](https://console.cloud.google.com), create a project and enable **YouTube Data API v3**.
+2. Set up the OAuth consent screen as External, and add your own Google account as a test user.
+3. Create an OAuth client ID of type **Desktop app**.
+4. Copy `.env.example` to `.env` and paste in the client ID and secret. `.env` is never committed.
+5. Run `npm run connect-youtube` and approve access for your channel.
+
+While the consent screen is in "Testing", Google ends the sign-in after 7 days. Publish the app there to stop that. The command prints the privacy status YouTube gave each video, so you can see if one was not made public.
